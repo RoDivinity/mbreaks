@@ -1099,8 +1099,9 @@ compile_model = function (x,digits=3){
     for (j in 1:x$numz){
       coefRSj = c()
     for (i in 1:(x$nbreak+1)){
-      coefRSj = cbind(coefRSj,paste(format(round(x$beta[(j-1)*(x$nbreak+1)+i,1],digits),nsmall=digits),
-                              paste('(',format(round(x$SE[(j-1)*(x$nbreak+1)+i,1],digits),nsmall=digits),')',sep='')))
+      idx = x$numx + (i-1)*x$numz + j
+      coefRSj = cbind(coefRSj,paste(format(round(x$beta[idx,1],digits),nsmall=digits),
+                              paste('(',format(round(x$SE[idx,1],digits),nsmall=digits),')',sep='')))
       }
       coefRS = rbind(coefRS,coefRSj)
     }
@@ -1125,8 +1126,8 @@ compile_model = function (x,digits=3){
     cnameRW = 'Full sample'
     coefRW = c()
     for (j in 1:x$numx){
-      coefRW = cbind(coefRW,paste(format(round(x$beta[x$numz*(x$nbreak+1)+j,1],digits),nsmall=digits),
-                                  paste('(',format(round(x$SE[x$numz*(x$nbreak+1)+j,1],digits),nsmall=digits),')',sep='')))}
+      coefRW = cbind(coefRW,paste(format(round(x$beta[j,1],digits),nsmall=digits),
+                                  paste('(',format(round(x$SE[j,1],digits),nsmall=digits),')',sep='')))}
 
     rnameRWf = paste(rnameRW,'(SE)',sep=' ')
 
